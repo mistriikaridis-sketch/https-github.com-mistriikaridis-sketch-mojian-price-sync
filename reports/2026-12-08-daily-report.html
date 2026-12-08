@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>模荐经纬 · 价格对账日报 · 2026-12-08</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+
+:root {
+  --bg: #f6f4ef;
+  --ink: #1c1917;
+  --mute: #6b6560;
+  --line: #d8d2c8;
+  --paper: #fbfaf7;
+  --warn-line: #1c1917;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 88px 48px 128px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 56px;
+  margin-bottom: 56px;
+}
+.kicker {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin: 0 0 28px;
+}
+h1 {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.5;
+  margin: 0 0 20px;
+  letter-spacing: 0.06em;
+}
+.meta {
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+.banner {
+  margin: 40px 0 0;
+  padding: 24px 28px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: 15px;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+.banner strong { font-weight: 600; }
+.risk {
+  margin-top: 36px;
+  padding: 32px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.risk ul { margin: 16px 0 0; padding-left: 1.3em; }
+.risk li { margin: 12px 0; }
+h2 {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-weight: 500;
+  font-size: 20px;
+  margin: 88px 0 28px;
+  letter-spacing: 0.08em;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+}
+h3 {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 500;
+  font-size: 16px;
+  margin: 56px 0 20px;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+.lead {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 28px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 32px;
+  margin: 48px 0 16px;
+  padding: 16px 0 48px;
+  border-bottom: 1px solid var(--line);
+}
+.stat { text-align: left; }
+.stat .n {
+  font-variant-numeric: tabular-nums;
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.stat .l {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mute);
+  letter-spacing: 0.06em;
+}
+.rule {
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.9;
+  margin: 0 0 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 8px 0 16px;
+}
+th, td {
+  padding: 20px 20px 22px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+th {
+  font-weight: 500;
+  color: var(--mute);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--ink);
+  padding-top: 0;
+  padding-bottom: 14px;
+}
+th:last-child, td:last-child { padding-right: 0; }
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 28px;
+}
+.sub {
+  color: var(--mute);
+  font-size: 12px;
+  margin-top: 8px;
+  line-height: 1.75;
+}
+.src { font-size: 12px; word-break: break-all; line-height: 1.7; }
+a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+a:hover { opacity: 0.7; }
+.block { margin: 40px 0; padding: 28px 0; }
+.block-warn {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 48px 0 56px;
+  margin: 56px 0;
+}
+.block-ok {
+  border-top: 1px dashed var(--line);
+  padding-top: 40px;
+  margin-top: 24px;
+}
+.tagline {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--mute);
+  margin: 0 0 20px;
+}
+details {
+  margin: 28px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+summary {
+  cursor: pointer;
+  color: var(--mute);
+  font-size: 14px;
+  padding: 16px 0 20px;
+  list-style: none;
+  line-height: 1.8;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "＋  "; }
+details[open] summary::before { content: "－  "; }
+footer {
+  margin-top: 112px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.9;
+}
+footer ul { padding-left: 1.2em; margin: 16px 0 0; }
+footer li { margin: 8px 0; }
+.mono { font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .wrap { padding: 56px 24px 88px; }
+  h1 { font-size: 24px; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+  th, td { padding: 16px 12px 18px 0; }
+  .stat .n { font-size: 28px; }
+}
+@media print {
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  a { text-decoration: none; }
+  details[open] summary, details summary { display: none; }
+  details { border: 0; }
+}
+.use {
+  margin: 0 0 64px;
+}
+.use ol {
+  margin: 0;
+  padding-left: 1.3em;
+}
+.use li {
+  margin: 14px 0;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--ink);
+}
+.use .sub-line {
+  color: var(--mute);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 36px 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.nav a { text-decoration: none; color: var(--mute); }
+.nav a:hover { color: var(--ink); }
+.today {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 28px 0 0;
+  letter-spacing: 0.04em;
+}
+.today em {
+  font-style: normal;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 1px;
+}
+section[id] { scroll-margin-top: 24px; }
+.model-name { font-variant-numeric: tabular-nums; }
+
+
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <p class="kicker">MOJIAN · PRICE RECONCILIATION</p>
+  <h1>模荐经纬 · 价格对账日报</h1>
+  <p class="meta">日期 2026-12-08（Asia/Shanghai） · 待人审、尚未生效 · 沿用 2026-12-07 下午定稿严格分类</p>
+  <p class="today">今天需要人审改价 <em>0 条</em>。今日无建议改价。</p>
+  <nav class="nav">
+    <a href="#change">建议改价 0</a>
+    <a href="#delta">相对昨日</a>
+    <a href="#hold">不可直接改价 44</a>
+    <a href="#pending">待确认 10</a>
+    <a href="#reroute">已改路由 2</a>
+    <a href="#new">官方上新 11</a>
+    <a href="#ref">备查 56</a>
+  </nav>
+</header>
+
+<section class="use" id="guide">
+  <h2 style="margin-top:0;">怎么用</h2>
+  <ol>
+    <li>先看「建议改价」。只有单位、档位和官方人民币都已对齐、数字还不同的，才会出现在这里。点头「可以同步」后，再出可粘贴更新块。</li>
+    <li>「不可直接改价」是官方多档或按秒、模荐却是单点，先不要改数字。</li>
+    <li>「待确认 / 公开价目未见」还缺一手依据；公开页找不到，不等于已经下线。</li>
+    <li>「备查」里的完全一致和四舍五入只需抽查。四舍五入不要当涨跌价改。</li>
+  </ol>
+</section>
+
+<section class="block-warn" id="change">
+  <p class="tagline">NEEDS REVIEW</p>
+  <h2 style="margin-top:0;border:0;padding-bottom:0;">建议改价（0）</h2>
+  <p class="lead">今日无建议改价。昨日唯一一项 <span class="model-name">deepseek-v4-flash1</span>（输出 20 → 80）所在条目今日已不在模荐接口中，不再列入。其余在架模型中，没有「单位、档位、官方人民币都已对齐，只差数字」的项。</p>
+</section>
+
+<section id="delta">
+  <h2>相对昨日（2026-12-07）</h2>
+  <p class="lead">对照昨日 16:30 模荐接口快照与昨日下午分厂商精核（定稿口径）。</p>
+  <table><thead><tr><th>侧</th><th>变化</th><th>影响</th></tr></thead><tbody>
+  <tr><td>模荐</td><td>上架 113 → 112：<span class="model-name">deepseek-v4-flash1</span>（vendor 为空）已不在接口中</td><td>昨日唯一「建议改价」项随之消失。今日建议改价 0 条。</td></tr>
+  <tr><td>模荐</td><td><span class="model-name">doubao-seedance-2-0-260128</span>：分档表达式（1080p 46/28；4K 26/16）被移除，改为按 token 单点，输入/输出各 920 积分/百万 tokens（=46 元/M token）</td><td>仍为「单位或档位未对齐」：官方 Seedance-2.0 按分辨率 × 是否含输入视频分 6 档（46/28、51/31、26/16）。920 只对上 480p/720p 不含输入视频一档。</td></tr>
+  <tr><td>官方 · 阿里云百炼</td><td>新增「HappyWan-视频生成」章节（happywan、happywan-prime，按秒、分分辨率）；新加坡地域表补一行 qwen4-max「全球」10/30；qwen-image-3.0、qwen3.8-omni-flash 补地域行；wan3.0-video 单元格补写「元/秒」</td><td>在架模型的官方数字没有变化。HappyWan 列入「官方上新」。</td></tr>
+  <tr><td>官方 · 火山方舟</td><td>页内最近更新 2026.12.05 23:28:14 → 2026.12.07 17:02:44；只有排版与小数位格式变化（如 3.2 → 3.20）</td><td>价格数字不变。</td></tr>
+  <tr><td>官方 · 智谱 / MiniMax / DeepSeek</td><td>正文与昨日一致</td><td>无变化。</td></tr>
+  </tbody></table>
+</section>
+
+<section id="hold">
+  <h2>不可直接改价（44）</h2>
+  <p class="lead">官方价是多档、按秒或按分辨率，模荐是单点积分。要对齐计费单位后再谈改价。「应为积分」只写模荐所对齐的那一档，不代表建议改价。</p>
+  <table><thead><tr><th>模型</th><th class="num">模荐现积分</th><th>官方人民币 · 单位</th><th class="num">应为积分</th><th>说明</th></tr></thead><tbody><tr><td class="model-name">happyhorse-1.0-video-edit<div class="sub">阿里巴巴</div></td><td class="num">18 / —</td><td>720P 0.9；1080P 1.6<div class="sub">元/秒 · 分分辨率</div></td><td class="num">— / —</td><td><div>输入和输出均按视频秒数计费；模荐 18 积分接近 720P</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">happyhorse-1.1-i2v<div class="sub">阿里巴巴</div></td><td class="num">9 / —</td><td>480P 0.45；720P 0.9；1080P 1.2<div class="sub">元/秒 · 分分辨率</div></td><td class="num">— / —</td><td><div>输出按成功生成视频秒数；模荐 9 积分接近 480P</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">happyhorse-1.1-r2v<div class="sub">阿里巴巴</div></td><td class="num">9 / —</td><td>480P 0.45；720P 0.9；1080P 1.2<div class="sub">元/秒 · 分分辨率</div></td><td class="num">— / —</td><td><div>输出按成功生成视频秒数；模荐 9 积分接近 480P</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">happyhorse-1.1-t2v<div class="sub">阿里巴巴</div></td><td class="num">9 / —</td><td>480P 0.45；720P 0.9；1080P 1.2<div class="sub">元/秒 · 分分辨率</div></td><td class="num">— / —</td><td><div>输出按成功生成视频秒数；模荐 9 积分接近 480P（0.45×20）</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-flash<div class="sub">阿里巴巴</div></td><td class="num">3 / 30</td><td>0.15 / 1.5<div class="sub">元/百万Token · 0&lt;Token≤128K</div></td><td class="num">3 / 30</td><td><div>另有 128K–256K 0.6/6；256K–1M 1.2/12</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-image-3.0<div class="sub">阿里巴巴</div></td><td class="num">3.6 / —</td><td>输出 0.18（1k/2k 同价）<div class="sub">元/张 · 输出 1k / 2k</div></td><td class="num">3.6 / —</td><td><div>另有输入 0.02 元/张，模荐未单列</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-image-3.0-pro<div class="sub">阿里巴巴</div></td><td class="num">5 / —</td><td>输出 0.25（1k）<div class="sub">元/张 · 输出 1k</div></td><td class="num">5 / —</td><td><div>另有 2k 输出 0.5 元/张、输入 0.02 元/张</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-plus<div class="sub">阿里巴巴</div></td><td class="num">16 / 40</td><td>0.8 / 2<div class="sub">元/百万Token · 0&lt;Token≤128K·输出取非思维链价 2</div></td><td class="num">16 / 40</td><td><div>另有同档思维链+回答 8；128K–256K 2.4/20/24；256K–1M 4.8/48/64</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3-coder-flash<div class="sub">阿里巴巴</div></td><td class="num">20 / 80</td><td>1 / 4<div class="sub">元/百万Token · 0&lt;Token≤32K</div></td><td class="num">20 / 80</td><td><div>另有 32K–128K 1.5/6；128K–256K 2.5/10；256K–1M 5/25</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3-vl-plus<div class="sub">阿里巴巴</div></td><td class="num">20 / 200</td><td>1 / 10<div class="sub">元/百万Token · 0&lt;Token≤32K</div></td><td class="num">20 / 200</td><td><div>另有 32K–128K 1.5/15；128K–256K 3/30</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.5-122b-a10b<div class="sub">阿里巴巴</div></td><td class="num">16 / 128</td><td>0.8 / 6.4<div class="sub">元/百万Token · 0&lt;Token≤128K</div></td><td class="num">16 / 128</td><td><div>另有 128K–256K 2/16</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.5-27b<div class="sub">阿里巴巴</div></td><td class="num">12 / 96</td><td>0.6 / 4.8<div class="sub">元/百万Token · 0&lt;Token≤128K</div></td><td class="num">12 / 96</td><td><div>另有 128K–256K 1.8/14.4</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.5-35b-a3b<div class="sub">阿里巴巴</div></td><td class="num">8 / 64</td><td>0.4 / 3.2<div class="sub">元/百万Token · 0&lt;Token≤128K</div></td><td class="num">8 / 64</td><td><div>另有 128K–256K 1.6/12.8</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.5-397b-a17b<div class="sub">阿里巴巴</div></td><td class="num">24 / 144</td><td>1.2 / 7.2<div class="sub">元/百万Token · 0&lt;Token≤128K</div></td><td class="num">24 / 144</td><td><div>另有 128K–256K 3/18</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.5-flash<div class="sub">阿里巴巴</div></td><td class="num">4 / 40</td><td>0.2 / 2<div class="sub">元/百万Token · 0&lt;Token≤128K</div></td><td class="num">4 / 40</td><td><div>另有 128K–256K 0.8/8；256K–1M 1.2/12</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.5-plus<div class="sub">阿里巴巴</div></td><td class="num">16 / 96</td><td>0.8 / 4.8<div class="sub">元/百万Token · 0&lt;Token≤128K</div></td><td class="num">16 / 96</td><td><div>另有 128K–256K 2/12；256K–1M 4/24</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.6-flash<div class="sub">阿里巴巴</div></td><td class="num">24 / 144</td><td>1.2 / 7.2<div class="sub">元/百万Token · 0&lt;Token≤256K</div></td><td class="num">24 / 144</td><td><div>另有 256K–1M 4.8/28.8</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.6-plus<div class="sub">阿里巴巴</div></td><td class="num">40 / 240</td><td>2 / 12<div class="sub">元/百万Token · 0&lt;Token≤256K</div></td><td class="num">40 / 240</td><td><div>另有 256K–1M 8/48</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.7-flash<div class="sub">阿里巴巴</div></td><td class="num">4 / 16</td><td>0.2 / 0.8<div class="sub">元/百万Token · 0&lt;Token≤32K</div></td><td class="num">4 / 16</td><td><div>另有 32K–256K 0.6/2.4；256K–1M 1.2/4.8</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.7-flash-2026-07-15<div class="sub">阿里巴巴</div></td><td class="num">4 / 16</td><td>0.2 / 0.8<div class="sub">元/百万Token · 0&lt;Token≤32K</div></td><td class="num">4 / 16</td><td><div>另有 32K–256K 0.6/2.4；256K–1M 1.2/4.8</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.7-plus<div class="sub">阿里巴巴</div></td><td class="num">40 / 160</td><td>2 / 8<div class="sub">元/百万Token · 0&lt;Token≤256K·目录原价</div></td><td class="num">40 / 160</td><td><div>另有 256K–1M 原价 6/24。官方别名行标「限时8折」，对账用原价</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">wan2.2-i2v-flash<div class="sub">阿里巴巴</div></td><td class="num">9.7 / —</td><td>无声 480P 0.10；720P 0.20；1080P 0.48<div class="sub">元/秒 · 无声·分分辨率</div></td><td class="num">— / —</td><td><div>模荐 9.7 积分≈0.485 元，接近无声 1080P</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">wan2.2-i2v-plus<div class="sub">阿里巴巴</div></td><td class="num">14 / —</td><td>无声 480P 0.14；1080P 0.70（未见 720P）<div class="sub">元/秒 · 无声·分分辨率</div></td><td class="num">— / —</td><td><div>模荐 14 积分对齐无声 1080P 每秒价，仍是按秒多档</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">wan2.5-i2v-preview<div class="sub">阿里巴巴</div></td><td class="num">20 / —</td><td>有声 480P 0.3；720P 0.6；1080P 1.0<div class="sub">元/秒 · 有声·分分辨率</div></td><td class="num">— / —</td><td><div>模荐 20 积分≈1.0 元，接近有声 1080P</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">wan2.6-i2v<div class="sub">阿里巴巴</div></td><td class="num">20 / —</td><td>有声 720P 0.6；1080P 1.0<div class="sub">元/秒 · 有声·分分辨率</div></td><td class="num">— / —</td><td><div>模荐 20 积分≈1.0 元，接近有声 1080P</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">wan2.6-i2v-flash<div class="sub">阿里巴巴</div></td><td class="num">7 / —</td><td>有声 720P 0.3 / 1080P 0.5；无声 720P 0.15 / 1080P 0.25<div class="sub">元/秒 · 有声/无声·分分辨率</div></td><td class="num">— / —</td><td><div>模荐 7 积分≈0.35 元，对不上任何一档</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">wan3.0-video<div class="sub">阿里巴巴</div></td><td class="num">6 / —</td><td>480P 0.3；720P 0.6；1080P 1.2<div class="sub">元/秒 · 分分辨率</div></td><td class="num">— / —</td><td><div>输入+输出均按时长；今日该行单元格已补写「元/秒」（昨日未写单位）；模荐 6 积分接近 480P</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">wan3.0-video-prime<div class="sub">阿里巴巴</div></td><td class="num">9 / —</td><td>480P 0.45；720P 0.9；1080P 1.8<div class="sub">元/秒 · 分分辨率</div></td><td class="num">— / —</td><td><div>输入+输出均按时长；模荐 9 积分接近 480P</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">wanx2.1-i2v-plus<div class="sub">阿里巴巴</div></td><td class="num">14 / —</td><td>无声 720P 0.70<div class="sub">元/秒 · 无声 720P</div></td><td class="num">— / —</td><td><div>模荐 14 积分数字对齐每秒价，但官方单位是元/秒</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">wanx2.1-i2v-turbo<div class="sub">阿里巴巴</div></td><td class="num">4.8 / —</td><td>无声 480P/720P 均 0.24<div class="sub">元/秒 · 无声</div></td><td class="num">— / —</td><td><div>模荐 4.8 积分≈0.24 元，单位仍是元/秒</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">GLM-4.5-Air<div class="sub">智谱</div></td><td class="num">16 / 120</td><td>0.8 / 6<div class="sub">元/百万Tokens · 输入 [0, 32K)·输出 ≥0.2K</div></td><td class="num">16 / 120</td><td><div>另有同输入输出 [0, 0.2K) 0.8/2；输入 [32K, 128K) 1.2/8</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-4.5V<div class="sub">智谱</div></td><td class="num">40 / 120</td><td>2 / 6<div class="sub">元/百万Tokens · 输入 [0, 32K)</div></td><td class="num">40 / 120</td><td><div>另有 [32K, 64K) 4/12</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-4.6V<div class="sub">智谱</div></td><td class="num">20 / 60</td><td>1 / 3<div class="sub">元/百万Tokens · 输入 [0, 32K)</div></td><td class="num">20 / 60</td><td><div>另有 [32K, 128K) 2/6</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-4.6V-FlashX<div class="sub">智谱</div></td><td class="num">3 / 30</td><td>0.15 / 1.5<div class="sub">元/百万Tokens · 输入 [0, 32K)</div></td><td class="num">3 / 30</td><td><div>另有 [32K, 128K) 0.3/3</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-4.7<div class="sub">智谱</div></td><td class="num">40 / 160</td><td>2 / 8<div class="sub">元/百万Tokens · 输入 [0, 32K)·输出 [0, 0.2K)</div></td><td class="num">40 / 160</td><td><div>另有同输入输出 ≥0.2K 3/14；输入 [32K, 200K) 4/16</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-5<div class="sub">智谱</div></td><td class="num">80 / 360</td><td>4 / 18<div class="sub">元/百万Tokens · 输入 [0, 32K)</div></td><td class="num">80 / 360</td><td><div>另有 ≥32K 6/22</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-5-Turbo<div class="sub">智谱</div></td><td class="num">100 / 440</td><td>5 / 22<div class="sub">元/百万Tokens · 输入 [0, 32K)</div></td><td class="num">100 / 440</td><td><div>另有 ≥32K 7/26</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-5.1<div class="sub">智谱</div></td><td class="num">120 / 480</td><td>6 / 24<div class="sub">元/百万Tokens · 输入 [0, 32K)</div></td><td class="num">120 / 480</td><td><div>另有 ≥32K 8/28</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-5V-Turbo<div class="sub">智谱</div></td><td class="num">100 / 440</td><td>5 / 22<div class="sub">元/百万Tokens · 输入 [0, 32K)</div></td><td class="num">100 / 440</td><td><div>另有 ≥32K 7/26</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">MiniMax-H3<div class="sub">MiniMax</div></td><td class="num">16 / —</td><td>2K 0.80；768P 0.50<div class="sub">元/秒(输出视频) · 分分辨率</div></td><td class="num">— / —</td><td><div>另有输入视频同价、超出 5 张图 0.20 元/张；模荐 16 积分接近 2K 每秒价</div><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">MiniMax-Hailuo-2.3<div class="sub">MiniMax</div></td><td class="num">70 / —</td><td>768P 6s 2.00；768P 10s 4.00；1080P 6s 3.50<div class="sub">元/视频 · 分分辨率·时长</div></td><td class="num">— / —</td><td><div>模荐 70 积分=3.5 元，仅对齐 1080P 6s 一档</div><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">MiniMax-M3<div class="sub">MiniMax</div></td><td class="num">42 / 168</td><td>2.1 / 8.4<div class="sub">元/百万 tokens · 历史模型·≤512k·永久五折后</div></td><td class="num">42 / 168</td><td><div>同表另有原价 4.20/16.80、&gt;512k 折后 4.20/16.80、优先档 ×1.5；折扣与多档并存</div><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">doubao-seedance-2-0-260128<div class="sub">字节跳动</div><div class="sub"><strong>相对昨日：模荐计费结构变化</strong></div></td><td class="num">920 / 920</td><td>480p/720p 46 / 28；1080p 51 / 31；4K 26 / 16<div class="sub">元/M token · 分分辨率 × 输入不含/包含视频</div></td><td class="num">— / —</td><td><div>【相对昨日变化】模荐由分档表达式（1080p 无视频入 46 / 有视频入 28；4K 26 / 16）改为按 token 单点：输入/输出各 920 积分/百万 tokens（=46 元/M token，Official $ 6.571429）。920 只等于官方 480p/720p「输入不含视频」一档；1080p、4K、含输入视频各档均未体现。分档被压成单点，仍不可直接改价。pricing_kind 仍为 text（与视频不符）</div><div class="src sub"><a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">docs.volcengine.com/docs/ark/model-pricing?lang=zh</a></div></td></tr><tr><td class="model-name">doubao-seedream-5-0-pro-260628<div class="sub">Wafer</div></td><td class="num">11.9 / —（由 model_price×140 推导）</td><td>单图 P≤2.61M 0.30；P&gt;2.61M 0.60；图层拆分 0.15 / 0.30<div class="sub">元/张(输出) · 分像素·场景</div></td><td class="num">— / —</td><td><div>输入首张免费、第 2 张起 0.02。模荐接口无 suidian_unit_price，model_price=0.085→×140=11.9，接近高档 0.60×20=12；多档优先，不单列改价。官方价以火山方舟为准，Wafer 不作一手</div><div class="src sub"><a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">docs.volcengine.com/docs/ark/model-pricing?lang=zh</a></div></td></tr></tbody></table>
+</section>
+
+<section id="pending">
+  <h2>待确认（10）</h2>
+  <p class="lead">还缺一手官方价，或公开价目页上找不到。后者不得写成已确认下线。</p>
+  <h3>计费口径不清（1）</h3>
+  <table><thead><tr><th>模型</th><th class="num">模荐现积分</th><th>官方人民币 · 单位</th><th class="num">应为积分</th><th>说明</th></tr></thead><tbody><tr><td class="model-name">speech-2.8-turbo<div class="sub">阿里巴巴</div></td><td class="num">40 / —</td><td>2<div class="sub">元/万字符</div></td><td class="num">— / —</td><td><div>官方单价已明确（百炼页写作 MiniMax/speech-2.8-turbo）；模荐 40 积分=2 元，数字一致，但公开接口看不到模荐是否按字符累加。复刻音色另收一次性 9.9 元，模荐未见</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr></tbody></table>
+  <h3>公开价目未见（9）</h3>
+  <table><thead><tr><th>模型</th><th class="num">模荐现积分</th><th>说明</th><th>来源</th></tr></thead><tbody><tr><td class="model-name">GLM-4.5<div class="sub">智谱</div></td><td class="num">80 / 280</td><td><div>价目页未列 GLM-4.5（有 GLM-4.5-Air / GLM-4.5V）；模型页原文「即将下线」，未写自动改路由。不得写成已下线</div></td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">MiniMax-M2<div class="sub">MiniMax</div></td><td class="num">42 / 168</td><td><div>国内定价概览现行正文未见该 ID（≠已确认下线）</div></td><td><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">MiniMax-M2.1<div class="sub">MiniMax</div></td><td class="num">42 / 168</td><td><div>国内定价概览现行正文未见该 ID（≠已确认下线）</div></td><td><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">MiniMax-M2.1-highspeed<div class="sub">MiniMax</div></td><td class="num">84 / 336</td><td><div>国内定价概览现行正文未见该 ID（≠已确认下线）</div></td><td><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">MiniMax-M2.5<div class="sub">MiniMax</div></td><td class="num">42 / 168</td><td><div>国内定价概览现行正文未见该 ID（≠已确认下线）</div></td><td><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">MiniMax-M2.5-highspeed<div class="sub">MiniMax</div></td><td class="num">84 / 336</td><td><div>国内定价概览现行正文未见该 ID（≠已确认下线）</div></td><td><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">MiniMax-M2.7<div class="sub">MiniMax</div></td><td class="num">42 / 168</td><td><div>国内定价概览现行正文未见该 ID（≠已确认下线）</div></td><td><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">MiniMax-M2.7-highspeed<div class="sub">MiniMax</div></td><td class="num">84 / 336</td><td><div>国内定价概览现行正文未见该 ID（≠已确认下线）</div></td><td><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">deepseek-v4-flash-0731<div class="sub">DeepSeek</div></td><td class="num">20 / 80</td><td><div>公开价目脚注只列 deepseek-v4-flash / deepseek-v4-flash-vision-exp，未列该 ID。模荐 20/80 与 Flash 空闲价一致，但不能据此确认官方路由</div></td><td><div class="src sub"><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">api-docs.deepseek.com/zh-cn/quick_start/pricing/</a></div></td></tr></tbody></table>
+</section>
+
+<section id="reroute">
+  <h2>已改路由（2）</h2>
+  <p class="lead">官方声明旧名仍可调用，但已路由到新模型。建议保留别名并标注路由，不必改价。</p>
+  <table><thead><tr><th>模型</th><th class="num">模荐现积分</th><th>说明</th><th>来源</th></tr></thead><tbody><tr><td class="model-name">deepseek-v4-flash<div class="sub">DeepSeek</div></td><td class="num">20 / 80</td><td><div>脚注(1)：旧模型名 deepseek-v4-flash、deepseek-v4-flash-vision-exp 仍可调用，但对应模型已下线，请求由 DeepSeek-V4.1-Flash-1017 提供服务，并按 Flash 价格计费。模荐 20/80 与 Flash 空闲价一致</div></td><td><div class="src sub"><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">api-docs.deepseek.com/zh-cn/quick_start/pricing/</a></div></td></tr><tr><td class="model-name">DeepSeek-V4-Flash-Vision-Exp<div class="sub">DeepSeek</div></td><td class="num">20 / 80</td><td><div>同上脚注(1)，原文列出 deepseek-v4-flash-vision-exp。模荐 20/80 与 Flash 空闲价一致</div></td><td><div class="src sub"><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">api-docs.deepseek.com/zh-cn/quick_start/pricing/</a></div></td></tr></tbody></table>
+</section>
+
+<section id="new">
+  <h2>官方已上新、模荐未上架（11）</h2>
+  <p class="lead">只列已对照厂商中、与在架产品线对应的主力新模型。是否上架由 Mateo 决定。</p>
+  <table><thead><tr><th>模型</th><th>官方人民币 · 单位</th><th class="num">应算积分</th><th>备注 · 来源</th></tr></thead><tbody><tr><td class="model-name">GLM-5.4<div class="sub">智谱</div></td><td>8 / 28 元/百万Tokens</td><td class="num">160 / 560</td><td><div class="sub">昨日已列</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-5.3-FlashX-Legal<div class="sub">智谱</div></td><td>2 / 7 元/百万Tokens</td><td class="num">40 / 140</td><td><div class="sub">昨日总清单已列</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">MiniMax-M4<div class="sub">MiniMax</div></td><td>5 / 20 元/百万 tokens（缓存 0.30）</td><td class="num">100 / 400</td><td><div class="sub">昨日已列</div><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">MiniMax-H3-Image / Highspeed<div class="sub">MiniMax</div></td><td>按 token 分档（文 15 / 图入 10 或 20 / 图出 25 或 50）</td><td class="num">多档</td><td><div class="sub">昨日已列</div><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">Doubao-Seed-Evolving<div class="sub">字节跳动</div></td><td>6 / 30 元/M token</td><td class="num">120 / 600</td><td><div class="sub">昨日已列</div><div class="src sub"><a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">docs.volcengine.com/docs/ark/model-pricing?lang=zh</a></div></td></tr><tr><td class="model-name">Doubao-Seed-2.1-lite<div class="sub">字节跳动</div></td><td>0.80 / 2.70 元/M token</td><td class="num">16 / 54</td><td><div class="sub">昨日已列</div><div class="src sub"><a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">docs.volcengine.com/docs/ark/model-pricing?lang=zh</a></div></td></tr><tr><td class="model-name">Doubao-Seed-2.1-turbo<div class="sub">字节跳动</div></td><td>3.00 / 15.00 元/M token</td><td class="num">60 / 300</td><td><div class="sub">昨日已列</div><div class="src sub"><a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">docs.volcengine.com/docs/ark/model-pricing?lang=zh</a></div></td></tr><tr><td class="model-name">Doubao-Seedance-2.5 / 2.5-flash<div class="sub">字节跳动</div></td><td>按元/M token + 分辨率分档</td><td class="num">多档</td><td><div class="sub">昨日已列</div><div class="src sub"><a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">docs.volcengine.com/docs/ark/model-pricing?lang=zh</a></div></td></tr><tr><td class="model-name">Doubao-Seedream-5.5<div class="sub">字节跳动</div></td><td>输入 0.05；输出按像素档 0.13 / 0.23 / 0.52 元/张</td><td class="num">多档</td><td><div class="sub">昨日已列</div><div class="src sub"><a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">docs.volcengine.com/docs/ark/model-pricing?lang=zh</a></div></td></tr><tr><td class="model-name">qwen4-max<div class="sub">阿里巴巴</div></td><td>10 / 30 元/百万Token（华北2北京·0&lt;Token≤1M）</td><td class="num">200 / 600</td><td><div class="sub">千问Max 首位；昨日官方页已有、昨日日报未单列</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">happywan / happywan-prime<div class="sub">阿里巴巴</div></td><td>华北2北京·元/秒：happywan 480P 0.3 / 720P 0.6 / 1080P 1.2（输入=输出）；happywan-prime 输出 480P 0.45 / 720P 0.9 / 1080P 1.8，输入 0.27 / 0.54 / 1.08</td><td class="num">多档</td><td><div class="sub">【今日新增章节】HappyWan-视频生成；输入和输出均按视频秒数计费</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr></tbody></table>
+</section>
+
+<section id="ref">
+  <h2>备查</h2>
+  <p class="lead">换算口径固定：¥1 = 20 积分， $1 = 140 积分。积分按官方人民币原价 × 20。展示用 Official $ 不反推。DeepSeek 目录对齐空闲时段价，高峰为 2 倍，另注不覆盖。</p>
+  <details>
+    <summary>仅展示四舍五入（7）· 积分与应算值有微小舍入差，不要当涨跌价改</summary>
+    <table><thead><tr><th>模型</th><th class="num">模荐现积分</th><th>官方人民币 · 单位</th><th class="num">应为积分</th><th>说明</th></tr></thead><tbody><tr><td class="model-name">qwen-image-2.0<div class="sub">阿里巴巴</div></td><td class="num">4 / —</td><td>0.2 / —<div class="sub">元/张 · 华北2北京·仅输出</div></td><td class="num">4 / —</td><td><div>接口积分 4；模型广场展示 4.004（美元中间列 model_price=0.0286×140）。不要当涨跌价改。</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-image-2.0-pro<div class="sub">阿里巴巴</div></td><td class="num">10 / —</td><td>0.5 / —<div class="sub">元/张 · 华北2北京·仅输出</div></td><td class="num">10 / —</td><td><div>接口积分 10；模型广场展示 9.996（美元中间列 model_price=0.0714×140）。不要当涨跌价改。</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-image-2.1-pro<div class="sub">阿里巴巴</div></td><td class="num">5 / —</td><td>0.25 / —<div class="sub">元/张 · 华北2北京·仅输出</div></td><td class="num">5 / —</td><td><div>接口积分 5；模型广场展示 5.0000006（美元中间列 model_price=0.03571429×140）。不要当涨跌价改。</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-image-2.1-turbo<div class="sub">阿里巴巴</div></td><td class="num">2 / —</td><td>0.1 / —<div class="sub">元/张 · 华北2北京·仅输出</div></td><td class="num">2 / —</td><td><div>接口积分 2；模型广场展示 1.9999994（美元中间列 model_price=0.01428571×140）。不要当涨跌价改。</div><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">CogVideoX-2<div class="sub">智谱</div></td><td class="num">9.9 / —</td><td>0.5 / —<div class="sub">元/次 · 多分辨率</div></td><td class="num">10 / —</td><td><div>接口积分 9.9；模型广场展示 9.94（美元中间列 model_price=0.071×140）。不要当涨跌价改。</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">Vidu2-Image<div class="sub">智谱</div></td><td class="num">25.1 / —</td><td>1.25 / —<div class="sub">元/次 · 720p</div></td><td class="num">25 / —</td><td><div>接口积分 25.1；模型广场展示 25.06（美元中间列 model_price=0.179×140）。不要当涨跌价改。</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">Vidu2-Start-End<div class="sub">智谱</div></td><td class="num">25.1 / —</td><td>1.25 / —<div class="sub">元/次 · 720p</div></td><td class="num">25 / —</td><td><div>接口积分 25.1；模型广场展示 25.06（美元中间列 model_price=0.179×140）。不要当涨跌价改。</div><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr></tbody></table>
+  </details>
+  <details>
+    <summary>完全一致（49）· 积分等于官方人民币原价 × 20</summary>
+    <table><thead><tr><th>模型</th><th class="num">模荐现积分</th><th>官方人民币 · 单位</th><th class="num">应为积分</th><th>说明</th></tr></thead><tbody><tr><td class="model-name">qwen-doc-turbo<div class="sub">阿里巴巴</div></td><td class="num">12 / 20</td><td>0.6 / 1<div class="sub">元/百万Token · 华北2北京·目录原价</div></td><td class="num">12 / 20</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-long<div class="sub">阿里巴巴</div></td><td class="num">10 / 40</td><td>0.5 / 2<div class="sub">元/百万Token · 华北2北京·目录原价</div></td><td class="num">10 / 40</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-max<div class="sub">阿里巴巴</div></td><td class="num">48 / 192</td><td>2.4 / 9.6<div class="sub">元/百万Token · 华北2北京·无阶梯</div></td><td class="num">48 / 192</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-mt-flash<div class="sub">阿里巴巴</div></td><td class="num">14 / 39</td><td>0.7 / 1.95<div class="sub">元/百万Token · 华北2北京·目录原价</div></td><td class="num">14 / 39</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-mt-lite<div class="sub">阿里巴巴</div></td><td class="num">12 / 32</td><td>0.6 / 1.6<div class="sub">元/百万Token · 华北2北京·目录原价</div></td><td class="num">12 / 32</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-mt-plus<div class="sub">阿里巴巴</div></td><td class="num">36 / 108</td><td>1.8 / 5.4<div class="sub">元/百万Token · 华北2北京·目录原价</div></td><td class="num">36 / 108</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen-vl-ocr<div class="sub">阿里巴巴</div></td><td class="num">6 / 10</td><td>0.3 / 0.5<div class="sub">元/百万Token · 华北2北京·目录原价</div></td><td class="num">6 / 10</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.5-ocr<div class="sub">阿里巴巴</div></td><td class="num">10 / 40</td><td>0.5 / 2<div class="sub">元/百万Token · 华北2北京·目录原价</div></td><td class="num">10 / 40</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.6-27b<div class="sub">阿里巴巴</div></td><td class="num">60 / 360</td><td>3 / 18<div class="sub">元/百万Token · 华北2北京·目录原价·页内只列 0–256K 一档</div></td><td class="num">60 / 360</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.6-35b-a3b<div class="sub">阿里巴巴</div></td><td class="num">36 / 216</td><td>1.8 / 10.8<div class="sub">元/百万Token · 华北2北京·目录原价·页内只列 0–256K 一档</div></td><td class="num">36 / 216</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.7-max<div class="sub">阿里巴巴</div></td><td class="num">240 / 720</td><td>12 / 36<div class="sub">元/百万Token · 华北2北京·目录原价·0–1M 一档</div></td><td class="num">240 / 720</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.7-text-embedding<div class="sub">阿里巴巴</div></td><td class="num">10 / 0</td><td>0.5 / —<div class="sub">元/百万Token · 华北2北京·输出不计费</div></td><td class="num">10 / —</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.7-text-embedding-flash<div class="sub">阿里巴巴</div></td><td class="num">2.5 / 0</td><td>0.125 / —<div class="sub">元/百万Token · 华北2北京·输出不计费</div></td><td class="num">2.5 / —</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.7-text-rerank<div class="sub">阿里巴巴</div></td><td class="num">10 / 0</td><td>0.5 / —<div class="sub">元/百万Token · 文本输入·输出不计费</div></td><td class="num">10 / —</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.8-2.4t-a95b<div class="sub">阿里巴巴</div></td><td class="num">240 / 720</td><td>12 / 36<div class="sub">元/百万Token · 华北2北京·目录原价·0–1M 一档</div></td><td class="num">240 / 720</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.8-27b<div class="sub">阿里巴巴</div></td><td class="num">60 / 240</td><td>3 / 12<div class="sub">元/百万Token · 华北2北京·目录原价</div></td><td class="num">60 / 240</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.8-flash<div class="sub">阿里巴巴</div></td><td class="num">16 / 54</td><td>0.8 / 2.7<div class="sub">元/百万Token · 华北2北京·目录原价</div></td><td class="num">16 / 54</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.8-max<div class="sub">阿里巴巴</div></td><td class="num">240 / 720</td><td>12 / 36<div class="sub">元/百万Token · 华北2北京·目录原价</div></td><td class="num">240 / 720</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">qwen3.8-omni-flash<div class="sub">阿里巴巴</div></td><td class="num">16 / 54</td><td>0.8 / 2.7<div class="sub">元/百万Token · 中国内地档·另有缓存命中输入 0.1，不改目录原价</div></td><td class="num">16 / 54</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">tongyi-xiaomi-analysis-flash<div class="sub">阿里巴巴</div></td><td class="num">4 / 8</td><td>0.2 / 0.4<div class="sub">元/百万Token · 华北2北京·目录原价</div></td><td class="num">4 / 8</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">tongyi-xiaomi-analysis-pro<div class="sub">阿里巴巴</div></td><td class="num">20 / 54</td><td>1.0 / 2.7<div class="sub">元/百万Token · 华北2北京·目录原价</div></td><td class="num">20 / 54</td><td><div class="src sub"><a href="https://help.aliyun.com/zh/model-studio/model-pricing">help.aliyun.com/zh/model-studio/model-pricing</a></div></td></tr><tr><td class="model-name">CodeGeeX-4<div class="sub">智谱</div></td><td class="num">2 / 0</td><td>0.1 / —<div class="sub">元/百万Tokens · 单档</div></td><td class="num">2 / —</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">CogVideoX-3<div class="sub">智谱</div></td><td class="num">20 / —</td><td>1 / —<div class="sub">元/次 · 多分辨率</div></td><td class="num">20 / —</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">CogView-4<div class="sub">智谱</div></td><td class="num">1.2 / —</td><td>0.06 / —<div class="sub">元/次 · 多分辨率·Batch 0.03 不覆盖目录价</div></td><td class="num">1.2 / —</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">Embedding-3<div class="sub">智谱</div></td><td class="num">10 / 0</td><td>0.5 / —<div class="sub">元/百万Tokens · 单档·Batch 0.25 不覆盖目录价</div></td><td class="num">10 / —</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-4-Plus<div class="sub">智谱</div></td><td class="num">100 / 100</td><td>5 / 5<div class="sub">元/百万Tokens · 128K·缓存命中 2.5</div></td><td class="num">100 / 100</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-4.7-FlashX<div class="sub">智谱</div></td><td class="num">10 / 60</td><td>0.5 / 3<div class="sub">元/百万Tokens · 200K·缓存命中 0.1</div></td><td class="num">10 / 60</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-5.2<div class="sub">智谱</div></td><td class="num">160 / 560</td><td>8 / 28<div class="sub">元/百万Tokens · 单档·缓存命中 2</div></td><td class="num">160 / 560</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-5.3<div class="sub">智谱</div></td><td class="num">160 / 560</td><td>8 / 28<div class="sub">元/百万Tokens · 单档·缓存命中 2</div></td><td class="num">160 / 560</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-5.3-Flash<div class="sub">智谱</div></td><td class="num">16 / 56</td><td>0.8 / 2.8<div class="sub">元/百万Tokens · 单档·缓存命中 0.23</div></td><td class="num">16 / 56</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-5.3-FlashX<div class="sub">智谱</div></td><td class="num">40 / 140</td><td>2 / 7<div class="sub">元/百万Tokens · 单档·缓存命中 0.57</div></td><td class="num">40 / 140</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">GLM-Image<div class="sub">智谱</div></td><td class="num">2 / —</td><td>0.1 / —<div class="sub">元/次 · 多分辨率</div></td><td class="num">2 / —</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">Vidu2-Reference<div class="sub">智谱</div></td><td class="num">50 / —</td><td>2.5 / —<div class="sub">元/次 · 720p</div></td><td class="num">50 / —</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">ViduQ1-Image<div class="sub">智谱</div></td><td class="num">50 / —</td><td>2.5 / —<div class="sub">元/次 · 1080p 图生视频</div></td><td class="num">50 / —</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">ViduQ1-Start-End<div class="sub">智谱</div></td><td class="num">50 / —</td><td>2.5 / —<div class="sub">元/次 · 1080p</div></td><td class="num">50 / —</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">ViduQ1-Text<div class="sub">智谱</div></td><td class="num">50 / —</td><td>2.5 / —<div class="sub">元/次 · 1080p</div></td><td class="num">50 / —</td><td><div class="src sub"><a href="https://docs.bigmodel.cn/cn/guide/start/pricing">docs.bigmodel.cn/cn/guide/start/pricing</a></div></td></tr><tr><td class="model-name">image-01<div class="sub">MiniMax</div></td><td class="num">0.5 / —</td><td>0.025 / —<div class="sub">元/张 · 现行</div></td><td class="num">0.5 / —</td><td><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">image-01-live<div class="sub">MiniMax</div></td><td class="num">0.5 / —</td><td>0.025 / —<div class="sub">元/张 · 现行</div></td><td class="num">0.5 / —</td><td><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">MiniMax-M3.1-Flash<div class="sub">MiniMax</div></td><td class="num">20 / 80</td><td>1 / 4<div class="sub">元/百万 tokens · 现行·缓存读取 0.10</div></td><td class="num">20 / 80</td><td><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">speech-2.8-hd<div class="sub">MiniMax</div></td><td class="num">7000 / 0</td><td>3.5 / —<div class="sub">元/万字符 · 现行 TTS·模荐按「百万字符」刻度：3.5×100=350 元/百万字符→7000 积分</div></td><td class="num">7000 / —</td><td><div class="src sub"><a href="https://platform.minimax.cn/docs/pricing/overview">platform.minimax.cn/docs/pricing/overview</a></div></td></tr><tr><td class="model-name">deepseek-flash<div class="sub">DeepSeek</div></td><td class="num">20 / 80</td><td>1 / 4<div class="sub">元/百万tokens · 空闲时段·缓存未命中输入/输出；高峰 2/8；缓存命中空闲 0.02</div></td><td class="num">20 / 80</td><td><div class="src sub"><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">api-docs.deepseek.com/zh-cn/quick_start/pricing/</a></div></td></tr><tr><td class="model-name">deepseek-v4-pro<div class="sub">DeepSeek</div></td><td class="num">90 / 270</td><td>4.5 / 13.5<div class="sub">元/百万tokens · 空闲时段·缓存未命中输入/输出；高峰 9.0/27.0；缓存命中空闲 0.15</div></td><td class="num">90 / 270</td><td><div class="src sub"><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">api-docs.deepseek.com/zh-cn/quick_start/pricing/</a></div></td></tr><tr><td class="model-name">deepseek-v4-pro-0813<div class="sub">DeepSeek</div></td><td class="num">90 / 270</td><td>4.5 / 13.5<div class="sub">元/百万tokens · 空闲时段·缓存未命中输入/输出；高峰 9.0/27.0；缓存命中空闲 0.15</div></td><td class="num">90 / 270</td><td><div class="src sub"><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">api-docs.deepseek.com/zh-cn/quick_start/pricing/</a></div></td></tr><tr><td class="model-name">DeepSeek-V4.1-Flash<div class="sub">DeepSeek</div></td><td class="num">20 / 80</td><td>1 / 4<div class="sub">元/百万tokens · 空闲时段·缓存未命中输入/输出；高峰 2/8；缓存命中空闲 0.02</div></td><td class="num">20 / 80</td><td><div class="src sub"><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">api-docs.deepseek.com/zh-cn/quick_start/pricing/</a></div></td></tr><tr><td class="model-name">deepseek-v4.1-flash-1017<div class="sub">DeepSeek</div></td><td class="num">20 / 80</td><td>1 / 4<div class="sub">元/百万tokens · 空闲时段·缓存未命中输入/输出；高峰 2/8；缓存命中空闲 0.02</div></td><td class="num">20 / 80</td><td><div class="src sub"><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">api-docs.deepseek.com/zh-cn/quick_start/pricing/</a></div></td></tr><tr><td class="model-name">doubao-seed-2-1-pro-260628<div class="sub">字节跳动</div></td><td class="num">120 / 600</td><td>6 / 30<div class="sub">元/M token · 常规在线推理·价表未标注版本号</div></td><td class="num">120 / 600</td><td><div class="src sub"><a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">docs.volcengine.com/docs/ark/model-pricing?lang=zh</a></div></td></tr><tr><td class="model-name">doubao-seed-2-1-pro-260915<div class="sub">字节跳动</div></td><td class="num">120 / 600</td><td>6 / 30<div class="sub">元/M token · 常规在线推理·价表未标注版本号</div></td><td class="num">120 / 600</td><td><div class="src sub"><a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">docs.volcengine.com/docs/ark/model-pricing?lang=zh</a></div></td></tr><tr><td class="model-name">doubao-seed-2.1-pro<div class="sub">字节跳动</div></td><td class="num">120 / 600</td><td>6 / 30<div class="sub">元/M token · 常规在线推理·价表未标注版本号</div></td><td class="num">120 / 600</td><td><div class="src sub"><a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">docs.volcengine.com/docs/ark/model-pricing?lang=zh</a></div></td></tr><tr><td class="model-name">doubao-seed-2.1-pro-0915<div class="sub">字节跳动</div></td><td class="num">120 / 600</td><td>6 / 30<div class="sub">元/M token · 常规在线推理·价表未标注版本号</div></td><td class="num">120 / 600</td><td><div class="src sub"><a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">docs.volcengine.com/docs/ark/model-pricing?lang=zh</a></div></td></tr></tbody></table>
+  </details>
+</section>
+
+<footer>
+  <p>抓取 2026-12-08 08:31–08:32 Asia/Shanghai · pricing_version <span class="mono">a42d372ccf0b5dd13ecf71203521f9d2</span>（与昨日相同） · 上架 112 个模型（昨日 113）。</p>
+  <p>主要来源：<a href="https://help.aliyun.com/zh/model-studio/model-pricing">阿里云百炼</a> · <a href="https://docs.bigmodel.cn/cn/guide/start/pricing">智谱</a> · <a href="https://platform.minimax.cn/docs/pricing/overview">MiniMax 国内</a> · <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek</a> · <a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh">火山方舟模型价格</a>（页内最近更新 2026.12.07 17:02:44）。Wafer 名下 Seedream 以火山方舟为官方价。</p>
+  <p>性质：对账日报，待人审、尚未生效。未登录后台、未改生产价、未发布。</p>
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+抓取时间：2026-12-08 08:31:39–08:32:03 Asia/Shanghai（curl，HTTP 200）
+模荐接口 https://modelrec.net/api/pricing → mojian-pricing.json（112 个模型；pricing_version a42d372ccf0b5dd13ecf71203521f9d2，与 2026-12-07 相同）
+阿里云百炼 https://help.aliyun.com/zh/model-studio/model-pricing → aliyun-model-pricing.html/.txt
+智谱 https://docs.bigmodel.cn/cn/guide/start/pricing → zhipu-pricing.html/.txt（正文同昨日）
+MiniMax 国内 https://platform.minimax.cn/docs/pricing/overview → minimax-cn-pricing.html/.txt（正文同昨日；dateModified 2026-12-03T12:19:43Z）
+DeepSeek https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ → deepseek-pricing.html/.txt（与昨日逐字节一致）
+火山方舟 https://docs.volcengine.com/docs/ark/model-pricing?lang=zh → volcengine-ark-pricing.html/.txt（页内最近更新 2026.12.07 17:02:44）

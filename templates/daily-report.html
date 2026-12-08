@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>模荐经纬 · 价格对账日报 · {{DATE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+
+:root {
+  --bg: #f6f4ef;
+  --ink: #1c1917;
+  --mute: #6b6560;
+  --line: #d8d2c8;
+  --paper: #fbfaf7;
+  --warn-line: #1c1917;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 88px 48px 128px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 56px;
+  margin-bottom: 56px;
+}
+.kicker {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin: 0 0 28px;
+}
+h1 {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.5;
+  margin: 0 0 20px;
+  letter-spacing: 0.06em;
+}
+.meta {
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+.banner {
+  margin: 40px 0 0;
+  padding: 24px 28px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: 15px;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+.banner strong { font-weight: 600; }
+.risk {
+  margin-top: 36px;
+  padding: 32px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.risk ul { margin: 16px 0 0; padding-left: 1.3em; }
+.risk li { margin: 12px 0; }
+h2 {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-weight: 500;
+  font-size: 20px;
+  margin: 88px 0 28px;
+  letter-spacing: 0.08em;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+}
+h3 {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 500;
+  font-size: 16px;
+  margin: 56px 0 20px;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+.lead {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 28px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 32px;
+  margin: 48px 0 16px;
+  padding: 16px 0 48px;
+  border-bottom: 1px solid var(--line);
+}
+.stat { text-align: left; }
+.stat .n {
+  font-variant-numeric: tabular-nums;
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.stat .l {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--mute);
+  letter-spacing: 0.06em;
+}
+.rule {
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.9;
+  margin: 0 0 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 8px 0 16px;
+}
+th, td {
+  padding: 20px 20px 22px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+th {
+  font-weight: 500;
+  color: var(--mute);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--ink);
+  padding-top: 0;
+  padding-bottom: 14px;
+}
+th:last-child, td:last-child { padding-right: 0; }
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 28px;
+}
+.sub {
+  color: var(--mute);
+  font-size: 12px;
+  margin-top: 8px;
+  line-height: 1.75;
+}
+.src { font-size: 12px; word-break: break-all; line-height: 1.7; }
+a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+a:hover { opacity: 0.7; }
+.block { margin: 40px 0; padding: 28px 0; }
+.block-warn {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 48px 0 56px;
+  margin: 56px 0;
+}
+.block-ok {
+  border-top: 1px dashed var(--line);
+  padding-top: 40px;
+  margin-top: 24px;
+}
+.tagline {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--mute);
+  margin: 0 0 20px;
+}
+details {
+  margin: 28px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+summary {
+  cursor: pointer;
+  color: var(--mute);
+  font-size: 14px;
+  padding: 16px 0 20px;
+  list-style: none;
+  line-height: 1.8;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "＋  "; }
+details[open] summary::before { content: "－  "; }
+footer {
+  margin-top: 112px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.9;
+}
+footer ul { padding-left: 1.2em; margin: 16px 0 0; }
+footer li { margin: 8px 0; }
+.mono { font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .wrap { padding: 56px 24px 88px; }
+  h1 { font-size: 24px; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+  th, td { padding: 16px 12px 18px 0; }
+  .stat .n { font-size: 28px; }
+}
+@media print {
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  a { text-decoration: none; }
+  details[open] summary, details summary { display: none; }
+  details { border: 0; }
+}
+.use {
+  margin: 0 0 64px;
+}
+.use ol {
+  margin: 0;
+  padding-left: 1.3em;
+}
+.use li {
+  margin: 14px 0;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--ink);
+}
+.use .sub-line {
+  color: var(--mute);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 36px 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.nav a { text-decoration: none; color: var(--mute); }
+.nav a:hover { color: var(--ink); }
+.today {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 28px 0 0;
+  letter-spacing: 0.04em;
+}
+.today em {
+  font-style: normal;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 1px;
+}
+section[id] { scroll-margin-top: 24px; }
+.model-name { font-variant-numeric: tabular-nums; }
+
+
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <p class="kicker">MOJIAN · PRICE RECONCILIATION</p>
+  <h1>模荐经纬 · 价格对账日报</h1>
+  <p class="meta">日期 {{DATE}}（Asia/Shanghai） · 待人审、尚未生效 · {{DATA_VERSION}}</p>
+  <p class="today">今天需要人审改价 <em>{{COUNT_DIFF}} 条</em>。请先看下面这一项，其余模块按需展开。</p>
+  <nav class="nav">
+    <a href="#change">建议改价 {{COUNT_DIFF}}</a>
+    <a href="#hold">不可直接改价 {{COUNT_UNIT_MISMATCH}}</a>
+    <a href="#pending">待确认 {{COUNT_PENDING_ALL}}</a>
+    <a href="#reroute">已改路由 {{COUNT_REROUTE}}</a>
+    <a href="#new">官方上新 {{COUNT_OFFICIAL_NEW}}</a>
+    <a href="#ref">备查 {{COUNT_REF}}</a>
+  </nav>
+</header>
+
+<section class="use" id="guide">
+  <h2 style="margin-top:0;">怎么用</h2>
+  <ol>
+    <li>先看「建议改价」。只有单位、档位和官方人民币都已对齐、数字还不同的，才会出现在这里。点头「可以同步」后，再出可粘贴更新块。</li>
+    <li>「不可直接改价」是官方多档或按秒、模荐却是单点，先不要改数字。</li>
+    <li>「待确认 / 公开价目未见」还缺一手依据；公开页找不到，不等于已经下线。</li>
+    <li>「备查」里的完全一致和四舍五入只需抽查。四舍五入不要当涨跌价改。</li>
+  </ol>
+</section>
+
+<section class="block-warn" id="change">
+  <p class="tagline">NEEDS REVIEW</p>
+  <h2 style="margin-top:0;border:0;padding-bottom:0;">建议改价（{{COUNT_DIFF}}）</h2>
+  <p class="lead">单位与档位已对齐，积分与官方人民币原价 × 20 不一致。本页不附可粘贴更新块，避免误当已生效。若为 0 条，写明「今日无建议改价」并省略表格。</p>
+  {{TABLE_DIFF}}
+</section>
+
+<section id="hold">
+  <h2>不可直接改价（{{COUNT_UNIT_MISMATCH}}）</h2>
+  <p class="lead">官方价是多档、按秒或按分辨率，模荐是单点积分。要对齐计费单位后再谈改价。</p>
+  {{TABLE_UNIT_MISMATCH}}
+</section>
+
+<section id="pending">
+  <h2>待确认（{{COUNT_PENDING_ALL}}）</h2>
+  <p class="lead">还缺一手官方价，或公开价目页上找不到。后者不得写成已确认下线。</p>
+  {{TABLES_PENDING}}
+</section>
+
+<section id="reroute">
+  <h2>已改路由（{{COUNT_REROUTE}}）</h2>
+  <p class="lead">官方声明旧名仍可调用，但已路由到新模型。建议保留别名并标注路由，不必改价。</p>
+  {{TABLE_REROUTE}}
+</section>
+
+<section id="new">
+  <h2>官方已上新、模荐未上架（{{COUNT_OFFICIAL_NEW}}）</h2>
+  <p class="lead">只列已对照厂商中、与在架产品线对应的主力新模型。</p>
+  {{TABLE_OFFICIAL_NEW}}
+</section>
+
+<section id="ref">
+  <h2>备查</h2>
+  <p class="lead">换算口径固定：¥1 = 20 积分， $1 = 140 积分。积分按官方人民币原价 × 20。展示用 Official $ 不反推。</p>
+  <details>
+    <summary>仅展示四舍五入（{{COUNT_ROUNDING}}）· 积分与应算值有微小舍入差，不要当涨跌价改</summary>
+    {{TABLE_ROUNDING}}
+  </details>
+  <details>
+    <summary>完全一致（{{COUNT_EXACT}}）· 积分等于官方人民币原价 × 20</summary>
+    {{TABLE_EXACT}}
+  </details>
+</section>
+
+<footer>
+  <p>抓取 {{FETCH_WINDOW}} · pricing_version <span class="mono">{{PRICING_VERSION}}</span> · 上架 {{TOTAL_MODELS}} 个模型。</p>
+  <p>{{SOURCES_LINE}}</p>
+  <p>性质：对账日报，待人审、尚未生效。未登录后台、未改生产价、未发布。</p>
+</footer>
+</main>
+</body>
+</html>

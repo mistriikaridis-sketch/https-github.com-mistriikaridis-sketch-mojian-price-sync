@@ -1,0 +1,29 @@
+# 临时文件
+tmp-tier/
+
+# 快照中的原始官方页 HTML（体积大，1–2 MB/个）；文本摘录 .txt/.md 保留
+snapshots/**/*.html
+# 但保留 official/ 子目录（官方价摘录与少量官方页副本）
+!snapshots/**/official/
+!snapshots/**/official/**
+
+# 浏览器截图等二进制
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.pdf
+*.zip
+*.gz
+*.7z
+*.mp4
+*.mov
+
+# 系统 / 编辑器 / 缓存
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+.env
