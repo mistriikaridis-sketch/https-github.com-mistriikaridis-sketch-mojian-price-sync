@@ -1,0 +1,7 @@
+fetch_start=2026-12-07 16:29:28 CST
+fetch_end=2026-12-07 16:29:48 CST
+
+mojian_api_refetch=2026-12-07 16:29 Asia/Shanghai
+pricing_version=a42d372ccf0b5dd13ecf71203521f9d2
+model_count=113
+note=same pricing_version as 10:59 snapshot; 2 models (GLM-5.2,qwen-plus) byte-level field diffs only, not price
